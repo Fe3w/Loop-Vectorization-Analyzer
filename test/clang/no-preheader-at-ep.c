@@ -1,4 +1,4 @@
-// From PolyBench ludcmp.c:108 (S18). At the VectorizerStart extension point the
+// From PolyBench ludcmp.c:108. At the VectorizerStart extension point the
 // innermost loop has no preheader yet (LoopVectorizePass simplifies loops itself,
 // later), so without canonicalisation LoopLens could not ask InductionDescriptor /
 // RecurrenceDescriptor and missed the strict FP reduction. LoopLens adds

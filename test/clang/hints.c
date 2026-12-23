@@ -1,4 +1,4 @@
-// Loop pragmas LoopVectorize honours (issue 6).
+// Loop pragmas LoopVectorize honours.
 // RUN: %looplens_clang -O3 -g -Rpass-analysis=looplens -Rpass=loop-vectorize \
 // RUN:   -Rpass-missed=loop-vectorize -c %s -o /dev/null 2>&1 | FileCheck %s
 

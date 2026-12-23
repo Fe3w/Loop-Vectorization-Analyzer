@@ -1,4 +1,4 @@
-// From PolyBench cholesky.c:93 (S18). The k-loop accumulates into A[i][j], an
+// From PolyBench cholesky.c:93. The k-loop accumulates into A[i][j], an
 // address that may alias the A[i][k] / A[j][k] loads: LoopVectorize's legality
 // check fails on the dependence (UnsafeDep) *before* it ever asks whether the FP
 // reduction may be reordered (CantReorderFPOps is checked after legality, in

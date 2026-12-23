@@ -3,7 +3,7 @@
 // One LoopRecord per loop, filled from LLVM analyses and printed as a stable
 // block of lines. Facts are stored as plain values/strings, never as analysis
 // pointers, so a record stays valid after the analyses are invalidated (and can
-// later be serialised to JSON). Later sub-milestones add memory facts and
+// later be serialised to JSON). Later changes add memory facts and
 // blockers here.
 //
 //===----------------------------------------------------------------------===//
@@ -154,7 +154,7 @@ struct HintFacts {
 };
 
 // Is interchanging an innermost loop with its parent legal? Computed only for
-// loops the classifier reports as cost-strided (S26). Legal: yes | no |
+// loops the classifier reports as cost-strided. Legal: yes | no |
 // unknown. Dirs: the distinct (parent, loop) direction pairs of the
 // dependences DependenceAnalysis finds between the loop's loads and stores
 // (at least one a store), after Dependence::normalize, e.g. "(<,>)". Why
@@ -231,7 +231,7 @@ LoopRecord makeLoopRecord(const llvm::Function &F, llvm::Loop &L,
 //   "    nonsimple <load|store>:<ptr> why=<volatile|atomic>"     (innermost)
 //   "    interchange legal=<yes|no|unknown> [dirs=[(<o>,<i>),...]]
 //        [bounds=depend-on-parent] [why=<reason>]"
-//                               (innermost cost-strided loops only, S26)
+//                               (innermost cost-strided loops only)
 //   "    blocker primary=<cat> rule=<id> secondary=<cats|none>"  (last line;
 //                               "    blocker <not-innermost>" for outer loops)
 // SCEV text contains spaces, hence the brackets.

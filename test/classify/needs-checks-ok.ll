@@ -2,7 +2,7 @@
 ; Source: void rtcheck(float *a, float *b, int n) { for (int i = 0; i < n; i++) a[i] = b[i] + 1.0f; }
 ; Earlier IR was copied from test/memory/runtime-checks.ll.
 ; LLVM 20 on this IR (opt -passes=loop-vectorize -pass-remarks-output): Vectorized
-; Fixture (session 10): scripts/make_fixture.sh --o3 -- the IR LoopVectorize sees at -O3.
+; Fixture: scripts/make_fixture.sh --o3 -- the IR LoopVectorize sees at -O3.
 ;
 ; RUN: opt -load-pass-plugin=%shlibdir/LoopLens%shlibext \
 ; RUN:   -passes=looplens-analyze -disable-output %s 2>&1 | FileCheck %s

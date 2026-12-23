@@ -2,8 +2,8 @@
 
 ## Names
 
-The repository is called *Loop-Vectorization-Analyzer*; inside it the project keeps its original
-name, **LoopLens**. The plugin builds as `build/lib/LoopLens.so`, the passes are `looplens-analyze`
+The tool is called **LoopLens**; *Loop-Vectorization-Analyzer* is the name of the repository. The
+plugin builds as `build/lib/LoopLens.so`, the passes are `looplens-analyze`
 and `looplens-repair`, options start with `-looplens-`, and remarks use the pass name `looplens`.
 The old URL `github.com/Fe3w/looplens` redirects to this repository.
 
@@ -35,7 +35,7 @@ clang-20 -O3 -g -fpass-plugin=$P -Xclang -load -Xclang $P -mllvm -looplens-text=
   -c test/clang/readme-example.c -o /dev/null
 ```
 
-Expected: LLVM's `loop not vectorized` and, on the same line, the analyzer's
+Expected: LLVM's `loop not vectorized` and, on the same line, LoopLens's
 `Category: reduction; Rule: red-exact-fp; … Fix: …`. Replace the file with your own `.c` file to
 analyze your loops. Remarks need debug information (`-g`). Only innermost loops are classified.
 
@@ -62,7 +62,8 @@ python3 scripts/plots.py      # redraw the figures in results/plots/ from result
 ```
 
 The `reproduce` GitHub workflow (manual and weekly) runs the same script and fails if any committed
-result changes. Timing (`bench/timing/time.sh`) needs a quiet machine and is not part of it.
+result changes. Timing (`bench/timing/time.sh`) needs a quiet machine and is not part of it, and
+neither is the check on newer LLVM releases (`results/interchange_newer_llvm.txt`).
 
 ## Layout
 

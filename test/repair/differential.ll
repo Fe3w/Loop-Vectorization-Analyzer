@@ -1,7 +1,7 @@
 ; Differential test: run the program with and without the repair under lli. Call 1
 ; does not overlap (fast copy), call 2 accumulates into A[3] while reading A[0..7]
 ; (the runtime check must send it to the original loop). Expected values come from
-; the same C program built with clang -O0 (scratchpad run.c / run_ref).
+; the same C program built with clang -O0 (not checked in).
 ;
 ; RUN: lli %s | FileCheck %s
 ; RUN: opt -load-pass-plugin=%shlibdir/LoopLens%shlibext -passes='looplens-repair,verify' -S %s -o %t.ll

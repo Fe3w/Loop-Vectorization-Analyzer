@@ -1,6 +1,6 @@
 ; A real location on line 0 (compiler-generated, common after inlining) is still
 ; a location: LoopVectorize remarks report it as file:0:0, so LoopLens must print
-; fallback.c:0:0 rather than loc=<none>, or the S17 file:line:col join misses it.
+; fallback.c:0:0 rather than loc=<none>, or the scorer's file:line:col join misses it.
 ; RUN: opt -load-pass-plugin=%shlibdir/LoopLens%shlibext \
 ; RUN:   -passes=looplens-analyze -disable-output %s 2>&1 | FileCheck %s
 

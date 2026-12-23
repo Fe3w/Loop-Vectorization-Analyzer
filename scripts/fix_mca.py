@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static cost estimate of each suggested fix with llvm-mca (S27).
+"""Static cost estimate of each suggested fix with llvm-mca.
 
 For every fix example (bench/fixes/<rule>/before.c, after.c, *.flags) compile
 before and after with clang-20 -O3 -fno-unroll-loops -S, cut the hot loop out

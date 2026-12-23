@@ -1,4 +1,4 @@
-# differential.sh --compare: the fast-math tolerance fixed in docs/plans/S24.md.
+# differential.sh --compare: the fast-math tolerance stated in docs/correctness.md.
 # A value is within tolerance if its relative error is <= 1e-6, or its absolute
 # error is <= 0.011 and |value| < 1e4 (one unit in the last digit PolyBench prints).
 # RUN: bash %S/../../scripts/differential.sh --compare %S/Inputs/dumps/a.out %S/Inputs/dumps/a.out | FileCheck --check-prefix=SAME %s

@@ -280,7 +280,7 @@ std::string evAllStrided(const LoopRecord &R) {
          " memory accesses have a constant stride of more than 8 elements (" +
          R.Mem.Accesses.front().Stride + "), and the target has no legal gather";
 }
-// S26: specific when the interchange legality is known
+// Specific when the interchange legality is known
 // (LoopRecord::Interchange, from DependenceAnalysis direction vectors).
 std::string fixAllStrided(const LoopRecord &R) {
   const InterchangeFacts &X = R.Interchange;
@@ -304,7 +304,7 @@ std::string fixAllStrided(const LoopRecord &R) {
 }
 
 // --- The table. Order = LoopVectorize's order of checks (DECISIONS). -----
-//   1. loop CFG / early exits  2. phis and instructions (S09, S10)
+//   1. loop CFG / early exits  2. phis and instructions
 //   3. countability  4. memory (LAA)  5. FP reordering (after legality)
 //   6. cost model
 // Several exiting blocks are not a rule: LLVM 20 accepts countable early

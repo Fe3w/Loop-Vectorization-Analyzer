@@ -22,7 +22,8 @@
 #
 # --smoke: 2 runs, no warm-up, MINI dataset; checks the pipeline and CSV format
 #   only. Smoke output may not be written under results/.
-# A real run is refused in a Claude Code cloud session (noisy shared machines)
+# A real run is refused in a cloud workspace (noisy shared machine: CODESPACES or any
+#   *_REMOTE variable set to true)
 #   unless --allow-cloud is given; cloud timings must never be committed.
 # AArch64 is not timed: there is no AArch64 hardware in this project.
 set -euo pipefail
@@ -41,7 +42,7 @@ while [ $# -gt 0 ]; do
     --plugin) PLUGIN="$2"; shift 2 ;;
     --smoke) SMOKE=1; shift ;;
     --allow-cloud) ALLOW_CLOUD=1; shift ;;
-    -h|--help) sed -n '2,29p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,28p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -53,8 +54,8 @@ if [ "$SMOKE" = 1 ]; then
   case "$OUT_ABS" in
     "$ROOT"/results/*) echo "error: smoke timings must not be written under results/ (use --out <other path>)" >&2; exit 2 ;;
   esac
-elif [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] && [ "$ALLOW_CLOUD" = 0 ]; then
-  echo "error: refusing a real timing run in a cloud session (shared, noisy machines); run it on the laptop, or pass --allow-cloud and do not commit the result" >&2
+elif [ "$ALLOW_CLOUD" = 0 ] && [ -n "$(env | grep -E '^(CODESPACES|[A-Z0-9_]+_REMOTE)=true$')" ]; then
+  echo "error: refusing a real timing run in a cloud workspace (shared, noisy machines); run it on a quiet local machine, or pass --allow-cloud and do not commit the result" >&2
   exit 2
 fi
 [ -f "$PLUGIN" ] || { echo "error: plugin $PLUGIN not found (build first)" >&2; exit 2; }

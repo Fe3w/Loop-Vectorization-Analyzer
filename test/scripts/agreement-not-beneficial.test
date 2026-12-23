@@ -1,7 +1,7 @@
 # VectorizationNotBeneficial is itself LoopVectorize's per-loop verdict for a loop
 # the cost model rejects (a !Missed remark at the loop start, no MissedDetails
 # follows). It must close that loop, not leak into the next loop's reasons.
-# Found on TSVC in S19 (PolyBench has no such remark).
+# Found on TSVC (PolyBench has no such remark).
 # RUN: rm -rf %t && mkdir -p %t
 # RUN: %python %S/../../scripts/agreement.py --raw %S/Inputs/agree/notbeneficial --out %t
 # RUN: FileCheck --check-prefix=CSV %s < %t/agreement.csv

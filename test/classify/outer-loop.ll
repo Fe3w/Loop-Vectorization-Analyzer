@@ -2,7 +2,7 @@
 ; Source: void nest(float *a, int n) { for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) a[j*n+i] = 0; }
 ; Earlier IR was copied from test/memory/not-innermost.ll.
 ; LLVM 20 on this IR (opt -passes=loop-vectorize -pass-remarks-output): Vectorized (inner loop)
-; Fixture (session 10): scripts/make_fixture.sh --o3 -- the IR LoopVectorize sees at -O3.
+; Fixture: scripts/make_fixture.sh --o3 -- the IR LoopVectorize sees at -O3.
 ;
 ; RUN: opt -load-pass-plugin=%shlibdir/LoopLens%shlibext \
 ; RUN:   -passes=looplens-analyze -disable-output %s 2>&1 | FileCheck %s

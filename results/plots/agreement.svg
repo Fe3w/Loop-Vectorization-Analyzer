@@ -2,7 +2,7 @@
 <title>Agreement with LLVM’s vectorizer</title><desc>Agreement with LoopVectorize per target and benchmark suite.</desc>
 <rect x='0.5' y='0.5' width='959' height='474' rx='10' fill='#fcfcfb' stroke='#e3e3e1'/>
 <text x='28.0' y='48.0' font-size='18' text-anchor='start' font-weight='600' fill='#0b0b0b' font-family='system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'>Agreement with LLVM’s vectorizer</text>
-<text x='28.0' y='72.0' font-size='12' text-anchor='start' font-weight='400' fill='#52514e' font-family='system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'>Loops where the Loop Vectorization Analyzer gives the same reason as LoopVectorize. clang-20 -O3, LLVM 20.1.2.</text>
+<text x='28.0' y='72.0' font-size='12' text-anchor='start' font-weight='400' fill='#52514e' font-family='system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'>Loops where LoopLens gives the same reason as LoopVectorize. clang-20 -O3, LLVM 20.1.2.</text>
 <text x='28.0' y='106.0' font-size='13' text-anchor='start' font-weight='600' fill='#0b0b0b' font-family='system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'>x86-64 (generic)</text>
 <text x='40.0' y='130.0' font-size='12' text-anchor='start' font-weight='400' fill='#0b0b0b' font-family='system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'>PolyBench</text>
 <text x='107.6' y='130.0' font-size='11' text-anchor='start' font-weight='400' fill='#898781' font-family='system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'>tuning set</text>
@@ -55,5 +55,5 @@
 <text x='158.0' y='418.5' font-size='12' text-anchor='start' font-weight='400' fill='#52514e' font-family='system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'>differs: LLVM cost model</text>
 <rect x='334.6' y='408.0' width='12.0' height='12.0' rx='3.0' fill='#1baf7a'></rect>
 <text x='352.6' y='418.5' font-size='12' text-anchor='start' font-weight='400' fill='#52514e' font-family='system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'>differs: other</text>
-<text x='28.0' y='445.0' font-size='11' text-anchor='start' font-weight='400' fill='#52514e' font-family='system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'>77 of 78 differences are cost-model decisions, which the Loop Vectorization Analyzer does not model. AArch64 is compile-only.</text>
+<text x='28.0' y='445.0' font-size='11' text-anchor='start' font-weight='400' fill='#52514e' font-family='system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'>77 of 78 differences are cost-model decisions, which LoopLens does not model. AArch64 is compile-only.</text>
 </svg>

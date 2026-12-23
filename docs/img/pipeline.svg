@@ -1,6 +1,6 @@
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 600' width='960' height='600' role='img'>
 <title>How it works</title>
-<desc>The Loop Vectorization Analyzer runs inside clang -O3 at LLVM's VectorizerStart extension point, right before LoopVectorize. It diagnoses each loop from LLVM's own analyses; a script scores the diagnoses against LoopVectorize's remarks. The opt-in repair versions loops and is checked by differential tests and timing.</desc>
+<desc>LoopLens runs inside clang -O3 at LLVM's VectorizerStart extension point, right before LoopVectorize. It diagnoses each loop from LLVM's own analyses; a script scores the diagnoses against LoopVectorize's remarks. The opt-in repair versions loops and is checked by differential tests and timing.</desc>
 <defs>
   <marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'>
     <path d='M0,0 L10,5 L0,10 z' fill='#52514e'/>
@@ -36,7 +36,7 @@
 <path class='ar' d='M306,160 H332'/>
 
 <rect class='ll' x='334' y='88' width='270' height='160' rx='10'/>
-<text x='348' y='108' class='t' style='fill:#1c5cab'>Loop Vectorization Analyzer</text>
+<text x='348' y='108' class='t' style='fill:#1c5cab'>LoopLens</text>
 <rect class='opt' x='348' y='118' width='242' height='36' rx='6'/>
 <text x='360' y='134' class='t' style='font-size:12px'>Repair pass (opt-in)</text>
 <text x='360' y='148' class='s' style='font-size:10.5px'>versions the loop, keeps the sum in a register</text>

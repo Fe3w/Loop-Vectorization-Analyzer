@@ -1,0 +1,15 @@
+# scripts/plots.py: the headline may not use a slow baseline or count runs that test nothing.
+# Input: with -march=native the original build is 2x slower (3 s -> 6 s), so the largest
+# same-flags ratio (6.00) is inflated; two of the four differential runs have no repaired loop.
+# RUN: rm -rf %t && mkdir -p %t
+# RUN: %python %S/../../scripts/plots.py %S/Inputs/plots/slow-native --out %t
+# RUN: FileCheck %s < %t/headline.svg
+# CHECK: 2 / 2
+# CHECK: 2 other runs: no loop to repair
+# CHECK-NOT: 6.00×
+# CHECK: 1.50×
+# CHECK: lu, -ffast-math
+# CHECK: fastest builds compared: 3.00×
+# RUN: FileCheck --check-prefix=NOTE %s < %t/speedup.svg
+# NOTE: original build is 2.00× slower with -march=native
+# NOTE: fastest repaired build: 3.00×

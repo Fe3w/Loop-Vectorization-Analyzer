@@ -1,4 +1,4 @@
-; A loop with no blocker still gets a remark (Name Vectorizable), so S17 can tell
+; A loop with no blocker still gets a remark (Name Vectorizable), so the scorer can tell
 ; "LoopLens says vectorizable" from "LoopLens did not see the loop".
 ; IR copied from test/loop-facts/loc-from-loopid.ll (saxpy.c, debug info).
 ;

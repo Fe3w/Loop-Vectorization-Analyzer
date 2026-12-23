@@ -31,8 +31,10 @@ review of that evidence. Every number comes from `results/repair_differential.cs
 
 ## Execution
 
-- **PolyBench, strict FP:** 60 kernel runs (30 kernels × SMALL, MEDIUM); all 60 byte-identical; 5
-  loops repaired per dataset (trmm 1, cholesky 1, lu 2, nussinov 1).
+- **PolyBench, strict FP:** 60 kernel runs (30 kernels × SMALL, MEDIUM). The repair changed a
+  loop in 8 of them: 5 loops per dataset (trmm 1, cholesky 1, lu 2, nussinov 1). All 8 are
+  byte-identical. The other 52 are identical too, but had no loop to repair, so they only show that
+  loading the pass changes nothing.
 - **Overlap tests** (run by `cmake --build build --target check`):
   - `overlap.test`: `-O0`, `-O3` and `-O3` + repair print identical output for all 50 calls, and the
     repair fired on all four kernels.
@@ -41,7 +43,8 @@ review of that evidence. Every number comes from `results/repair_differential.cs
     reference (so the test would catch a missing or wrong check); forced to "overlap" it is identical.
   - `load-in-loop.ll`: the load-in-loop shape gives identical exact values under `lli` before and
     after the repair, and its mutant does not.
-- **Fast-math:** all 60 runs within tolerance. Values differ only in cholesky and lu (the kernels
+- **Fast-math:** all 8 runs with a repaired loop are within tolerance (as are the other 52,
+  which show no difference). Values differ only in cholesky and lu (the kernels
   whose repaired loops LoopVectorize then vectorizes: 7 → 8 and 6 → 8 vectorized loops); the largest
   absolute difference is 0.01, one unit in the last printed digit. trmm and nussinov are repaired but
   not vectorized and show no difference.

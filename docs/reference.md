@@ -1,7 +1,6 @@
 # Reference
 
-Detailed usage and output format of the Loop Vectorization Analyzer. Inside the code the project
-keeps its original name, LoopLens: the plugin is `build/lib/LoopLens.so`, the passes are
+Detailed usage and output format of LoopLens (repository `Loop-Vectorization-Analyzer`): the plugin is `build/lib/LoopLens.so`, the passes are
 `looplens-analyze` and `looplens-repair`, and the options start with `-looplens-`.
 Overview and results: [README](../README.md).
 

@@ -39,7 +39,7 @@ config.substitutions.append(("%aarch64_sysroot", "--sysroot=" + os.path.abspath(
 if os.path.isdir(os.path.join(_sr, "include")):
     config.available_features.add("aarch64-sysroot")
 
-# gcc: GCC is installed (S28 comparison); tests that run it say REQUIRES: gcc.
+# gcc: GCC is installed (scripts/gcc_compare.py); tests that run it say REQUIRES: gcc.
 import shutil
 if shutil.which("gcc-13") or shutil.which("gcc"):
     config.available_features.add("gcc")

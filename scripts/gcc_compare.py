@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What does GCC do with the loops LoopLens explains? (S28)
+"""What does GCC do with the loops LoopLens explains?
 
 Input: an agreement CSV from scripts/agreement.py (one row per loop, with
 LoopVectorize's verdict and LoopLens's category; only rows LoopLens matched,

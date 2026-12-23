@@ -1,31 +1,55 @@
-# Loop Vectorization Analyzer
+# LoopLens: a loop vectorization analyzer for LLVM
 
 [![ci](https://github.com/Fe3w/Loop-Vectorization-Analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/Fe3w/Loop-Vectorization-Analyzer/actions/workflows/ci.yml)
 
-An LLVM 20 plugin that explains why LLVM's loop vectorizer left a loop scalar, checks its answers
-against LLVM, and repairs one class of blocked loops.
+**LoopLens** is an LLVM 20 plugin that tells you why LLVM's loop vectorizer left a loop scalar: a
+category, the evidence, and a source-level fix. It is checked against LLVM's own remarks, and an
+opt-in pass repairs one class of blocked loops.
 
 ## How it works
 
 ![How it works](docs/img/pipeline.svg)
 
-- Runs inside `clang -O3`, just before LLVM's vectorizer, on the same code the vectorizer sees.
-- Reports, for every loop, a category, the evidence and a source-level fix, using LLVM's own analyses.
-- An opt-in repair pass rewrites one blocked loop pattern so that LLVM can vectorize it.
+- Runs inside `clang -O3`, just before LLVM's vectorizer.
+- Reports, for every innermost loop, a category, the evidence and a source-level fix, using LLVM's own
+  analyses.
+- The repair pass rewrites one blocked loop pattern so that LLVM can vectorize it.
 
 ## Key results
 
 ![Key results](results/plots/headline.svg)
 
-- Gives the same reason as LLVM for **168 of 180** TSVC loops (mostly held out) and **all 163** PolyBench
-  loops (tuning set) on x86-64.
-- **13 of 14** suggested fixes make LLVM vectorize the loop.
-- The repair keeps program output **byte-identical in 60 of 60 runs**.
-- The repair speeds up cholesky by up to **5.79×** with `-ffast-math`, and **1.05×** without it.
+- **Agreement:** gives the same reason as LLVM for **168 of 180** TSVC loops on x86-64. TSVC is mostly
+  held out: the rules were tuned on PolyBench, where all 163 loops agree, and one rule was later derived
+  from TSVC. The first, untuned TSVC run agreed on 148 of 155 matched loops.
+- **Fixes:** on 14 hand-written examples covering all 13 rules, the suggested fix makes LLVM vectorize
+  the loop in **13**. The other has no automatic fix.
+- **Repair, correctness:** the repair applies to 5 loops in 4 of the 30 PolyBench kernels. In all **8
+  runs** that contain a repaired loop (4 kernels, 2 dataset sizes) the output is **byte-identical** under
+  strict floating point. In the other 52 runs there was nothing to repair.
+- **Repair, speed:** cholesky runs **2.29×** faster with `-O3 -ffast-math` on both sides, and 3.15×
+  faster when the fastest original build is compared with the fastest repaired one. Without
+  `-ffast-math` the gain is 1.05×. lu gains 1.14× at the same flags; nussinov and trmm do not gain.
+  Measured on one laptop CPU (i7-13650HX), PolyBench LARGE, median of 10 runs. With `-ffast-math` the
+  output is not byte-identical: in the recorded runs values differ by at most 0.01, one unit in the last
+  printed digit.
+
+## Quick start
+
+On Ubuntu 24.04, with the packages listed in [docs/setup.md](docs/setup.md):
+
+```bash
+cmake -S . -B build -G Ninja && cmake --build build
+cmake --build build --target check          # lit + FileCheck tests
+
+P=build/lib/LoopLens.so
+clang-20 -O3 -g -fpass-plugin=$P -Xclang -load -Xclang $P -mllvm -looplens-text=false \
+  -Rpass-analysis=looplens -c test/clang/readme-example.c -o /dev/null
+```
 
 ## Comparisons
 
-**Agreement by target.** Nearly all differences are LLVM cost-model decisions, which the analyzer
+**Agreement by target.** Nearly all differences are LLVM cost-model decisions, which LoopLens
 does not model.
 
 ![Agreement with LLVM's vectorizer](results/plots/agreement.svg)
@@ -61,7 +85,10 @@ does not model.
 
 </details>
 
-**Speedup per kernel.** Large gains require `-ffast-math`; nussinov and trmm do not gain.
+**Speedup per kernel.** Large gains require `-ffast-math`; nussinov and trmm do not gain. The largest
+bar, 5.79× for cholesky with `-ffast-math -march=native`, should not be read as the gain from the repair
+alone: on this CPU `-march=native` makes the *original* cholesky build 1.82× slower than plain `-O3`
+(1.15 s against 0.63 s). The cause has not been investigated.
 
 ![Speedup from the repair pass](results/plots/speedup.svg)
 
@@ -72,9 +99,11 @@ scalar, mostly floating-point sums that GCC keeps in source order.
 
 ## Findings
 
-- LLVM 20.1.2's loop-interchange can produce a wrong result when arrays overlap; LLVM 21 and later
-  refuse the transformation.
-- LLVM 20 refuses some loop interchanges that are legal.
+- LLVM 20.1.2's loop-interchange (off by default) can produce a wrong result when arrays overlap
+  ([test](test/interchange/confused-miscompile.test)). The later releases checked, 21.1.8,
+  22.1.8 and 23.1.5, refuse the transformation ([log](results/interchange_newer_llvm.txt)).
+- LLVM 20 refuses some loop interchanges that are legal
+  ([test](test/interchange/outer-repetition.ll)).
 - LLVM 20 already versions loops that only need alias checks, so the repair targets a different
   pattern: accumulation into an address that may overlap the loop's reads.
 
@@ -98,7 +127,7 @@ readme-example.c:14:3: remark: loop not vectorized [-Rpass-missed=loop-vectorize
 remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations
 ```
 
-The analyzer reports, on the same line:
+LoopLens reports, on the same line:
 
 ```
 readme-example.c:14:3: remark: Category: reduction; Rule: red-exact-fp; Secondary: none;
@@ -107,13 +136,20 @@ readme-example.c:14:3: remark: Category: reduction; Rule: red-exact-fp; Secondar
 ```
 
 With `#pragma clang loop vectorize(enable)` above the loop, LLVM reports `vectorized loop`. The
-example is a regression test, so it always matches the tool's output.
+example is a regression test ([readme-example.c](test/clang/readme-example.c)).
+
+## Reproducing the numbers
+
+`scripts/reproduce.sh` downloads the benchmarks (checksummed) and regenerates the result files; a weekly
+[workflow](.github/workflows/reproduce.yml) runs it and fails if a committed number changes. Two results
+are recorded runs that it does not repeat: the timings (`results/timing.csv`, one laptop) and the check
+on newer LLVM releases.
 
 ## Limitations
 
 - **Single compiler version.** All results were obtained with LLVM 20.1.2; the rules mirror its
   legality checks and may require revision for later releases.
-- **Legality, not profitability.** The analyzer models LoopVectorize's legality checks but not its
+- **Legality, not profitability.** LoopLens models LoopVectorize's legality checks but not its
   cost model, so loops rejected as unprofitable are not predicted. This accounts for nearly all
   remaining disagreements and for the lower agreement on AArch64, which was evaluated by
   compilation only.
@@ -127,3 +163,4 @@ example is a regression test, so it always matches the tool's output.
 - [Setup and usage](docs/setup.md): requirements, build, commands, reproducing the results.
 - [Reference](docs/reference.md): options, remarks, JSON report, rule table.
 - [Technical write-up](docs/writeup.md): method, full results, discussion and next steps.
+- [Design decisions](DECISIONS.md) and [changelog](CHANGELOG.md).

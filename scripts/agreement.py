@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score LoopLens against LLVM's loop vectorizer (LoopVectorize) on S16's raw data.
+"""Score LoopLens against LLVM's loop vectorizer (LoopVectorize) from collected remarks.
 
 Inputs (per kernel, in --raw): <kernel>.opt.yaml (LLVM optimization record:
 LoopVectorize and LoopLens remarks) and <kernel>.jsonl (LoopLens JSON Lines).
@@ -70,7 +70,7 @@ MAPPING = [
 ]
 # Remarks that close a loop: LoopVectorize's per-loop verdict. A cost-model
 # rejection is reported only as VectorizationNotBeneficial at the loop start
-# (no MissedDetails follows), so it is a verdict too (found on TSVC, S19).
+# (no MissedDetails follows), so it is a verdict too (found on TSVC).
 # Likewise the processLoop failures reported after legality without
 # MissedDetails (LoopVectorize.cpp:10366-10410 in LLVM 20.1.2).
 # Interleaved: VF=1 chosen and the loop only interleaved (a !Passed remark),

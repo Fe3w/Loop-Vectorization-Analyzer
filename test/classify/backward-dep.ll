@@ -2,7 +2,7 @@
 ; Source: void unsafe1(float *a, int n) { for (int i = 1; i < n; i++) a[i] = a[i-1] + 1.0f; }
 ; Earlier IR was copied from test/dependence/backward.ll.
 ; LLVM 20 on this IR (opt -passes=loop-vectorize -pass-remarks-output): UnsafeDep
-; Fixture (session 10): scripts/make_fixture.sh --o3 -- the IR LoopVectorize sees at -O3.
+; Fixture: scripts/make_fixture.sh --o3 -- the IR LoopVectorize sees at -O3.
 ;
 ; RUN: opt -load-pass-plugin=%shlibdir/LoopLens%shlibext \
 ; RUN:   -passes=looplens-analyze -disable-output %s 2>&1 | FileCheck %s

@@ -3,7 +3,7 @@
 ; (LICM already keeps A[i][j] in a phi but could not sink the store)
 ; A[i][j] lives in a register. Compiled with -ffast-math, LoopVectorize then
 ; vectorizes the fast copy; without the repair it reports UnsafeDep.
-; Source: docs/plans/S21.md (chol.c). Fixture: EXTRA_CFLAGS=-ffast-math scripts/make_fixture.sh --o3.
+; Source: the PolyBench cholesky accumulation (chol.c). Fixture: EXTRA_CFLAGS=-ffast-math scripts/make_fixture.sh --o3.
 ;
 ; RUN: opt -load-pass-plugin=%shlibdir/LoopLens%shlibext -passes='looplens-repair,verify' -S %s | FileCheck --check-prefix=IR %s
 ; RUN: opt -load-pass-plugin=%shlibdir/LoopLens%shlibext -passes='looplens-repair,loop-vectorize' -S %s | FileCheck --check-prefix=VEC %s

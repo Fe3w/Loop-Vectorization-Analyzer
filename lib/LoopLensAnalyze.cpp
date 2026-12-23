@@ -88,7 +88,7 @@ struct LoopLensAnalyze : PassInfoMixin<LoopLensAnalyze> {
     LoopAccessInfoManager &LAIM = FAM.getResult<LoopAccessAnalysis>(F);
     const TargetLibraryInfo &TLI = FAM.getResult<TargetLibraryAnalysis>(F);
     const TargetTransformInfo &TTI = FAM.getResult<TargetIRAnalysis>(F);
-    // S26: interchange legality of cost-strided loops. DependenceInfo is
+    // Interchange legality of cost-strided loops. DependenceInfo is
     // cheap to get; dependences are computed only when asked.
     DependenceInfo &DI = FAM.getResult<DependenceAnalysis>(F);
     OptimizationRemarkEmitter &ORE =

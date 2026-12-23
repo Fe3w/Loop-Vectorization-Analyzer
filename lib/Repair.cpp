@@ -62,7 +62,7 @@ struct Candidate {
 };
 
 // The accumulation pattern, or nullopt. Conditions are listed in
-// docs/plans/S21.md (design); each one keeps the promotion legal.
+// docs/repair-limits.md; each one keeps the promotion legal.
 std::optional<Candidate> findCandidate(Loop &L, ScalarEvolution &SE,
                                        LoopAccessInfoManager &LAIM,
                                        const DominatorTree &DT,

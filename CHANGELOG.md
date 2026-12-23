@@ -2,8 +2,14 @@
 
 ## Unreleased
 
+- Headline numbers corrected. The repair speedup is quoted at the same flags without `-march=native`
+  (cholesky 2.29×) and fastest build against fastest build (3.15×); 5.79× came from an original build
+  that `-march=native` had slowed down. Repair correctness is quoted for the 8 runs that contain a
+  repaired loop, not for all 60. The measurements themselves are unchanged.
+- The README, figures and documents use the tool's name, LoopLens, throughout.
+- Rejected experiment files moved to `results/rejected/`.
 - Repository renamed to `Loop-Vectorization-Analyzer` (was `looplens`; GitHub redirects the old URL).
-  Internal names are unchanged: `LoopLens.so`, `looplens-analyze`, `looplens-repair`, `-looplens-*`.
+  The names in the code are unchanged: `LoopLens.so`, `looplens-analyze`, `looplens-repair`, `-looplens-*`.
 - README rewritten: how it works, key results, comparisons, findings, worked example, limitations;
   setup and usage moved to `docs/setup.md`, options and output format to `docs/reference.md`.
 - Figures redrawn and extended (`scripts/plots.py`): results tiles, agreement split by LLVM's reason,
@@ -25,9 +31,9 @@
   (all reasons covered); new rules `cost-strided`, `hint-vectorize-disabled`, `mem-call-writes`;
   target-aware `red-exact-fp` and `stride-gather`.
 - Every rule's suggested fix checked against LLVM (`scripts/verify_fixes.sh`).
-- Timing harness with equal-flag configurations (`bench/timing/time.sh`) and one measured laptop
-  run (`results/timing.csv`, i7-13650HX): repair speedups from 0.91× to 5.79×; large gains only with
-  `-ffast-math` (cholesky, lu); none on nussinov and trmm (`docs/writeup.md`).
+- Timing harness with equal-flag configurations (`bench/timing/time.sh`) and one measured
+  run (`results/timing.csv`, i7-13650HX): repair speedups from 0.91× to 5.79× (the last with
+  `-march=native`, which slows the original build down; 2.29× without it); large gains only with `-ffast-math` (cholesky, lu); none on nussinov and trmm (`docs/writeup.md`).
 - Plots from CSVs (`scripts/plots.py`), technical write-up (`docs/writeup.md`), weekly reproduce
   workflow.
 - Interchange legality for column walks (`cost-strided`), from DependenceAnalysis direction vectors:
@@ -40,7 +46,7 @@
 - Found in LLVM 20.1.2: loop-interchange ignores confused dependences and changes the result of a
   program whose arrays overlap (`test/interchange/confused-miscompile.test`).
 
-## v0.1 — MVP (2026-11-12)
+## v0.1 (2026-11-12)
 
 - `looplens-analyze`: per-loop facts from LLVM 20's analyses — source location, trip count
   (ScalarEvolution) with an unknown-trip reason, induction variables, reductions and recurrences,

@@ -57,8 +57,9 @@ category (its cost-model rules) and with `hint` (clang lowers `vectorize(disable
 `scripts/fetch_tsvc.sh` fetches `tsvc.c`, `common.h`, `array_defs.h` from UoB-HPC/TSVC_2 at commit
 911fc639 (SHA-256 checked; the repository publishes no licence, so the sources are never committed).
 `scripts/collect.sh --list bench/tsvc/benchmark_list` compiles the one file with the same flags and
-`scripts/agreement.py --prefix tsvc_` scores it. LoopLens was not tuned on TSVC; the first scorer run
-is kept as `results/tsvc_agreement_summary_before.csv` (it exposed a scorer bug, see
+`scripts/agreement.py --prefix tsvc_` scores it. LoopLens was not tuned on TSVC for that first
+run; one rule (`cost-strided`) was derived from TSVC later, so the suite is now mostly, not fully, held
+out. The first scorer run is kept as `results/tsvc_agreement_summary_before.csv` (it exposed a scorer bug, see
 `results/tsvc_disagreements.md`).
 
 ## Other targets

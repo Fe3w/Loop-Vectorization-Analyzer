@@ -55,7 +55,7 @@ bool isAffineOrInvariant(const SCEV *S, const Loop &L, ScalarEvolution &SE) {
 
 // Why ScalarEvolution could not compute the exact BTC. A closed list; the
 // order below is the precedence. Precise blockers and evidence are the
-// classifier's job (S08+). Assumes canonical input (loop-simplify/LCSSA/rotate,
+// classifier's job. Assumes canonical input (loop-simplify/LCSSA/rotate,
 // as LoopVectorize sees it): loop shape is reported elsewhere, not here.
 std::string unknownTripReason(const Loop &L, ScalarEvolution &SE) {
   SmallVector<BasicBlock *, 4> Exiting;
@@ -555,7 +555,7 @@ const char *dirText(unsigned D) {
   return Names[D & Dependence::DVEntry::ALL];
 }
 
-// S26: legality of interchanging L with its parent loop, from dependence
+// Legality of interchanging L with its parent loop, from dependence
 // direction vectors.
 //
 // Swapping the two loops swaps the two direction entries of every dependence
@@ -691,7 +691,7 @@ LoopRecord makeLoopRecord(const Function &F, Loop &L,
   R.CFG = makeCFGFacts(F, L, SE, DT, TLI, MST);
   R.Mem = makeMemFacts(F, L, LAIM, SE, TLI, TTI, MST);
   R.Class = classify(R);
-  // S26: the cost-strided fix depends on whether interchange is legal.
+  // The cost-strided fix depends on whether interchange is legal.
   if (DI && StringRef(R.Class.RuleId) == "cost-strided") {
     R.Interchange = makeInterchangeFacts(L, SE, *DI);
     R.Class = classify(R);

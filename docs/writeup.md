@@ -30,9 +30,9 @@ extension point and first runs LoopSimplify and LCSSA, as LoopVectorize does bef
 Loading the plugin does not change the generated code: the assembly of all 30 PolyBench kernels is
 identical with and without it (`results/codegen_check.txt`).
 
-**Every suggested fix is tried.** For each rule, `scripts/verify_fixes.sh` applies the suggested fix
-to a small example and checks that LLVM 20 then vectorizes it: 13 of 14 fixes are verified
-(`results/fix_verification.csv`); the remaining rule, an unsupported recurrence, has no mechanical fix.
+**Every suggested fix is tried.** `scripts/verify_fixes.sh` applies the suggested fix to small
+hand-written examples, 14 in total and at least one for each of the 13 rules, and checks that LLVM 20
+then vectorizes them: 13 of 14 do (`results/fix_verification.csv`); the remaining one, an unsupported recurrence, has no mechanical fix.
 
 **What a fix is worth, statically.** `scripts/fix_mca.py` cuts the hot loop out of clang's assembly
 before and after each fix and asks llvm-mca for its steady-state cost. The figure is cycles per
@@ -51,7 +51,7 @@ Four fixes get no ratio because a call is in the loop, and llvm-mca prices a cal
 instruction: both call examples, `mem-call-writes`, and `cfg-unpredicable` (its before loop calls
 `sqrtf`). The model has no caches, memory bandwidth, loop entry or exit, remainder loop or
 runtime-check cost. So these are optimistic estimates for long loops whose data stays in cache, not
-measurements. Measured timings come only from the laptop timing run.
+measurements. Measured timings come only from `results/timing.csv`.
 
 ## Results
 
@@ -118,10 +118,11 @@ copy. It transforms 5 PolyBench loops (trmm 1, cholesky 1, lu 2, nussinov 1). Wi
 three more loops then vectorize (cholesky and both lu loops; `results/repair_differential.csv`,
 columns `fast_vectorized_base` and `fast_vectorized_repair`).
 
-Evidence that it does not change results ([correctness.md](correctness.md)): all 60 PolyBench runs
-(30 kernels, SMALL and MEDIUM datasets) are byte-identical in strict FP; a driver with overlapping
+Evidence that it does not change results ([correctness.md](correctness.md)): of the 60 PolyBench runs
+(30 kernels, SMALL and MEDIUM datasets), 8 contain a repaired loop, and all 8 are byte-identical in
+strict FP (the other 52 have nothing to repair and are identical as well); a driver with overlapping
 arrays exercises both copies of each repaired loop, and a mutation test shows that driver fails when
-the runtime check is removed; with `-ffast-math` all 60 runs are within a tolerance fixed in advance
+the runtime check is removed; with `-ffast-math` the 8 runs are within a tolerance fixed in advance
 (largest absolute difference 0.01, one unit in the last printed digit).
 
 ### Measured speedup
@@ -140,14 +141,26 @@ median(repair); above 1.00× the repaired build is faster. Plot: `results/plots/
 | nussinov | 0.99× | 1.00× | 0.92× | 0.91× |
 | trmm | 0.97× | 0.98× | 1.01× | 0.99× |
 
+cholesky again, as median seconds:
+
+| Build | `-O3` | `-O3 -ffast-math` | `-O3 -march=native` | `-O3 -ffast-math -march=native` |
+| --- | --- | --- | --- | --- |
+| original | 0.631 | 0.625 | 1.151 | 1.149 |
+| repaired | 0.600 | 0.273 | 1.093 | 0.198 |
+
 How to read it:
+- **The fair figure is 2.29×, not 5.79×.** `-march=native` makes the original cholesky build 1.82×
+  slower than plain `-O3`, so the 5.79× in the last column starts from a slow baseline. At
+  `-O3 -ffast-math` on both sides the gain is 2.29×. Comparing the fastest original build (0.625 s,
+  `-O3 -ffast-math`) with the fastest repaired one (0.198 s, `-O3 -ffast-math -march=native`) gives
+  3.15×. The same comparison gives 1.16× for lu, 0.98× for nussinov and 0.97× for trmm.
 - **Strict FP (no `-ffast-math`): small gains, from register promotion only.** The repaired loop
   stays scalar because its sum must keep source order; the gain comes from keeping the running value
   in a register instead of loading and storing it every iteration: cholesky 1.05×, lu 1.04–1.10×.
   This is the configuration whose outputs are byte-identical to the original.
 - **Fast-math: large gains, because the repaired loop then vectorizes.** Reordering the sum is
   allowed, so LLVM vectorizes the repaired loop (vectorized loops: cholesky 7 → 8, lu 6 → 8,
-  `results/repair_differential.csv`): cholesky 2.29× (5.79× with `-march=native`), lu 1.14× (1.34×).
+  `results/repair_differential.csv`): cholesky 2.29× and lu 1.14× (with `-march=native` 5.79× and 1.34×, from slower baselines).
   The price is a reordered sum: outputs differ from the original within the tolerance fixed in
   advance (largest absolute difference 0.01, [correctness.md](correctness.md)).
 - **No speedup on nussinov and trmm.** Their repaired loops do not vectorize in any configuration
@@ -156,9 +169,9 @@ How to read it:
   Elsewhere the repaired build is **slower**: nussinov 0.92× and 0.91× with `-march=native`, trmm
   0.97× and 0.98× without it. The likely cost is the runtime overlap check and the second loop copy,
   but that has not been measured separately.
-- **One unexplained observation.** cholesky's original build takes 1.15 s with `-march=native`
-  against 0.63 s with plain `-O3` (same CPU, same run). The speedups are unaffected (each compares
-  identical flags), but the cause has not been investigated.
+- **One unexplained observation.** Why `-march=native` slows cholesky's original build down (1.15 s
+  against 0.63 s, same CPU, same run) has not been investigated. lu shows a smaller slowdown (2.52 s
+  against 2.15 s).
 - **Scope.** One CPU, one machine, x86 only; LARGE dataset only. These are measurements of this
   repair on four kernels, not a general claim.
 
@@ -170,13 +183,13 @@ How to read it:
   so it is no longer fully independent; its untuned first run is kept for comparison.
 - **AArch64 is weak and compile-only.** PolyBench agreement there is 68.7%. Most misses are loops
   LoopVectorize rejects as not profitable because their arithmetic is expensive on that target;
-  LoopLens has no full cost model. Nothing was run on AArch64 hardware. A narrow cost rule (X1) was
+  LoopLens has no full cost model. Nothing was run on AArch64 hardware. A narrow cost rule was
   tried and rejected: pricing integer division/remainder, FP division and int↔FP conversions one
   operation at a time through TTI raised AArch64 PolyBench agreement (to 140 or 136 of 163) but
   changed both x86 targets (generic x86-64 PolyBench fell to 122 or 130 of 163) and lowered AArch64
   TSVC (165 → 164), failing the bar set in advance. Per-operation prices miss how LoopVectorize
   amortises an expensive operation over the whole loop body. The rejected runs are kept in
-  `results/x1_try*_rejected.csv`.
+  `results/rejected/aarch64-cost-rule/`.
 - **The repair needs FP reordering to pay off.** The repaired loops vectorize only with
   `-ffast-math` or `#pragma clang loop vectorize(enable)`; in strict FP the repair removes the
   dependence but the reduction still cannot be reordered.
@@ -213,7 +226,7 @@ How to read it:
 
 - Check whether the LLVM 20 repetition-loop refusal (`outer-repetition.ll`) still holds in LLVM 21–23.
 - A cost model for AArch64 that prices the whole loop body the way LoopVectorize does (VPlan-level
-  cost), since per-operation pricing was rejected (X1).
+  cost), since per-operation pricing was rejected.
 - Extend the repair to two accumulators (gesummv) by also checking the accumulators against each other.
 - Measure the repair's speedup on AArch64 hardware and on more than one x86 CPU (today: one laptop
   CPU, `results/timing.csv`), and separate the cost of the runtime check on nussinov and trmm.

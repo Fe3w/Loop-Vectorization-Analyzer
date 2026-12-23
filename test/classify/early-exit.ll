@@ -3,7 +3,7 @@
 ; Source: for (int i = 0; i < n; i++) if (a[i] == k) return i; return -1;
 ; Earlier IR was copied from test/loop-form/multi-exit.ll.
 ; LLVM 20 on this IR (opt -passes=loop-vectorize -pass-remarks-output): EarlyExitNotLatchPredecessor
-; Fixture (session 10): scripts/make_fixture.sh --o3 -- the IR LoopVectorize sees at -O3.
+; Fixture: scripts/make_fixture.sh --o3 -- the IR LoopVectorize sees at -O3.
 ;
 ; RUN: opt -load-pass-plugin=%shlibdir/LoopLens%shlibext \
 ; RUN:   -passes=looplens-analyze -disable-output %s 2>&1 | FileCheck %s

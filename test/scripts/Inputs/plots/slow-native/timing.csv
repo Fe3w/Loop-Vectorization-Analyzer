@@ -1,0 +1,9 @@
+kernel,dataset,config,variant,flags,runs,median_s,min_s,max_s,q1_s,q3_s,cpu_model,governor,pinned_cpu,clang,opt,date
+lu,LARGE,O3,base,-O3,10,3.000000,3.000000,3.000000,3.000000,3.000000,TestCPU,performance,2,clang,opt,2026-01-01
+lu,LARGE,O3,repair,-O3,10,3.000000,3.000000,3.000000,3.000000,3.000000,TestCPU,performance,2,clang,opt,2026-01-01
+lu,LARGE,O3-fast,base,-O3 -ffast-math,10,3.000000,3.000000,3.000000,3.000000,3.000000,TestCPU,performance,2,clang,opt,2026-01-01
+lu,LARGE,O3-fast,repair,-O3 -ffast-math,10,2.000000,2.000000,2.000000,2.000000,2.000000,TestCPU,performance,2,clang,opt,2026-01-01
+lu,LARGE,O3-native,base,-O3 -march=native,10,6.000000,6.000000,6.000000,6.000000,6.000000,TestCPU,performance,2,clang,opt,2026-01-01
+lu,LARGE,O3-native,repair,-O3 -march=native,10,6.000000,6.000000,6.000000,6.000000,6.000000,TestCPU,performance,2,clang,opt,2026-01-01
+lu,LARGE,O3-fast-native,base,-O3 -ffast-math -march=native,10,6.000000,6.000000,6.000000,6.000000,6.000000,TestCPU,performance,2,clang,opt,2026-01-01
+lu,LARGE,O3-fast-native,repair,-O3 -ffast-math -march=native,10,1.000000,1.000000,1.000000,1.000000,1.000000,TestCPU,performance,2,clang,opt,2026-01-01

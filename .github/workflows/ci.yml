@@ -14,7 +14,7 @@ jobs:
 
       - name: Install LLVM ${{ env.LLVM_VERSION }} from Ubuntu noble-updates
         run: |
-          # Same packages as the dev laptop (see DECISIONS.md, 2026-11-12).
+          # The packages listed in docs/setup.md (why: DECISIONS.md, 2026-11-12).
           # -dev: headers + LLVMConfig.cmake; -tools: FileCheck, not, lit
           # libpolly-dev: LLVMConfig.cmake references Polly targets
           sudo apt-get update

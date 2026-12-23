@@ -99,7 +99,7 @@ attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: re
 !llvm.ident = !{!8}
 
 !0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: "Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-!1 = !DIFile(filename: "nest.c", directory: "/tmp/claude-0/-home-user-looplens-dev/24d7c459-5db6-50ad-8f3d-743755ee18b0/scratchpad/s14", checksumkind: CSK_MD5, checksum: "508c0ec550252276bb0081bb09c71ff7")
+!1 = !DIFile(filename: "nest.c", directory: "/tmp", checksumkind: CSK_MD5, checksum: "508c0ec550252276bb0081bb09c71ff7")
 !2 = !{i32 7, !"Dwarf Version", i32 5}
 !3 = !{i32 2, !"Debug Info Version", i32 3}
 !4 = !{i32 1, !"wchar_size", i32 4}

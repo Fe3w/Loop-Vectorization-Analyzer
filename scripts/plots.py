@@ -4,7 +4,8 @@
 Figures (written to results/plots/ by default); each is skipped when its inputs
 are missing, so no figure ever shows a number that is not in results/:
   headline.svg           four result tiles: agreement, fixes verified, repair
-                         correctness, measured speedup (each tile needs its CSV)
+                         correctness (runs with a repaired loop), same-flags speedup
+                         (each tile needs its CSV)
   agreement.svg          agreement with LoopVectorize per target and suite; the
                          disagreements split by LLVM's reason when the per-loop
                          CSVs exist
@@ -181,7 +182,7 @@ def segmented(fig, x, y, width, h, parts, total):
 
 # ---------------------------------------------------------------- figures
 
-NAME = "Loop Vectorization Analyzer"
+NAME = "LoopLens"
 MONO = "font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'"
 
 
@@ -196,7 +197,7 @@ def agreement_plot(d):
     if not rows:
         return None
     fig = Fig("Agreement with LLVM’s vectorizer",
-              "Loops where the %s gives the same reason as LoopVectorize. clang-20 -O3, LLVM 20.1.2." % NAME,
+              "Loops where %s gives the same reason as LoopVectorize. clang-20 -O3, LLVM 20.1.2." % NAME,
               "Agreement with LoopVectorize per target and benchmark suite.")
     lx, bx, bw, rx = PAD, PAD + 200, W - 2 * PAD - 200 - 210, W - PAD
     cost_dis = other_dis = 0
@@ -238,7 +239,7 @@ def agreement_plot(d):
     total_dis = cost_dis + other_dis
     note = []
     if total_dis:
-        note.append("%d of %d differences are cost-model decisions, which the %s does not model."
+        note.append("%d of %d differences are cost-model decisions, which %s does not model."
                     % (cost_dis, total_dis, NAME))
     if any(r[0] == "AArch64" for r in rows):
         note.append("AArch64 is compile-only.")
@@ -339,6 +340,26 @@ def no_gain(data):
     return [k for k in ks if max(v[0] for (kk, _), v in data.items() if kk == k) < 1.02]
 
 
+def best_builds(rows, kernel):
+    """(fastest original median, fastest repaired median) of a kernel over all configurations."""
+    return tuple(min(float(r["median_s"]) for r in rows if r["kernel"] == kernel and r["variant"] == v)
+                 for v in ("base", "repair"))
+
+
+def slow_native_note(rows):
+    """Kernels whose original build is much slower with -march=native than with plain -O3."""
+    base = {(r["kernel"], r["config"]): float(r["median_s"]) for r in rows if r["variant"] == "base"}
+    out = []
+    for k in sorted({k for k, _ in base}):
+        plain, nat = base.get((k, "O3")), base.get((k, "O3-native"))
+        if plain and nat and nat / plain >= 1.5:
+            b, r = best_builds(rows, k)
+            out.append("%s’s original build is %.2f× slower with -march=native than with plain -O3 (%.2f s, %.2f s), "
+                       "so its -march=native ratios start from a slow baseline. Fastest original against fastest repaired build: %.2f×."
+                       % (k, nat / plain, nat, plain, b / r))
+    return out
+
+
 def speedup_plot(d):
     rows = read_rows(os.path.join(d, "timing.csv"))
     if not rows:
@@ -391,7 +412,7 @@ def speedup_plot(d):
     flat = no_gain(data)
     if flat:
         note += " %s gain%s nothing." % (", ".join(flat), "" if len(flat) > 1 else "s")
-    fig.notes([note])
+    fig.notes([note] + slow_native_note(rows))
     return fig.svg()
 
 
@@ -525,32 +546,44 @@ def headline_plot(d):
         ok = [r for r in fixes if r["fix_verified"] == "yes"]
         rest = len(fixes) - len(ok)
         tiles.append(("Suggested fixes that work", "%d / %d" % (len(ok), len(fixes)),
-                      ["LLVM vectorizes after the fix"] +
+                      ["hand-written examples", "LLVM vectorizes after the fix"] +
                       (["%d has no mechanical fix" % rest if rest == 1 else "%d have no mechanical fix" % rest]
                        if rest else [])))
     diff = read_rows(os.path.join(d, "repair_differential.csv"))
     if diff:
-        same = sum(1 for r in diff if r["strict"] == "identical")
-        tol = sum(1 for r in diff if r["fast_within_tolerance"] == "yes")
-        tiles.append(("Repaired code, same output", "%d / %d" % (same, len(diff)),
-                      ["strict-FP runs, byte-identical", "fast-math: %d / %d within tolerance" % (tol, len(diff))]))
+        # Only runs in which the repair changed a loop say anything about the repair.
+        hit = [r for r in diff if int(r["repaired_loops"]) > 0]
+        same = sum(1 for r in hit if r["strict"] == "identical")
+        tol = sum(1 for r in hit if r["fast_within_tolerance"] == "yes")
+        ctx = ["repaired runs, strict FP",
+               "fast-math: %d / %d in tolerance" % (tol, len(hit))]
+        if len(diff) > len(hit):
+            ctx.append("%d other runs: no loop to repair" % (len(diff) - len(hit)))
+        if hit:
+            tiles.append(("Repaired code, same output", "%d / %d" % (same, len(hit)), ctx))
     timing = read_rows(os.path.join(d, "timing.csv"))
     if timing:
         data = speedups(timing)
         flags = {r["config"]: r["flags"] for r in timing}
         if data:
-            (bk, bc), best = max(data.items(), key=lambda kv: kv[1][0])
+            # Same flags on both sides, without -march=native when measured: that flag
+            # can slow the original build down, which would inflate the ratio.
+            plain = {k: v for k, v in data.items() if "-march=native" not in flags[k[1]]}
+            (bk, bc), best = max((plain or data).items(), key=lambda kv: kv[1][0])
             ctx = ["%s, %s" % (bk, flags[bc].replace("-O3 ", ""))]
+            if len(flags) > 1:
+                b, r = best_builds(timing, bk)
+                ctx.append("fastest builds compared: %.2f×" % (b / r))
             if (bk, "O3") in data and bc != "O3":
                 ctx.append("strict FP: %.2f×" % data[(bk, "O3")][0])
             flat = no_gain(data)
             if flat:
                 ctx.append("no gain: %s" % ", ".join(flat))
-            tiles.append(("Best repair speedup", "%.2f×" % best[0], ctx))
+            tiles.append(("Repair speedup, same flags", "%.2f×" % best[0], ctx))
     if not tiles:
         return None
     fig = Fig("%s — results" % NAME, "LLVM 20.1.2 · x86-64 unless stated",
-              "Headline results of the %s." % NAME)
+              "Headline results of %s." % NAME)
     n = len(tiles)
     gap = 14
     tw_ = (W - 2 * PAD - gap * (n - 1)) / n
@@ -595,7 +628,7 @@ def main(argv):
              "speedup.svg": speedup_plot(d), "gcc_compare.svg": gcc_plot(d),
              "interchange.svg": interchange_plot(d)}
     if plots["speedup.svg"] is None:
-        print("timing.csv not found: speedup plot skipped (it needs the measured laptop run)")
+        print("timing.csv not found: speedup plot skipped (it needs a measured run)")
     stale = []
     os.makedirs(out, exist_ok=True)
     for name, svg in plots.items():

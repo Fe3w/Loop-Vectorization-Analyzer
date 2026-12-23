@@ -1,4 +1,4 @@
-# Overlap test (S24): the only test that drives BOTH copies of a repaired loop.
+# Overlap test: the only test that drives BOTH copies of a repaired loop.
 # overlap.c is built three ways -- clang -O0 (reference), clang -O3, and clang -O3
 # with looplens-repair -- with -ffp-contract=off so the comparison is about the
 # repair, not about fused multiply-add choices. All outputs must be identical byte

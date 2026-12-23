@@ -8,7 +8,7 @@ regression test; (b) LLVM's remark is vaguer than LoopLens (kept); (c) mapping i
 
 None in the current `results/agreement.csv`.
 
-## Fixed (first measurement, S17 → S18)
+## Fixed (found by the first measurement)
 
 | Kernel:line | LoopVectorize (first reason) | LoopLens before | Class | Cause and fix | Regression test |
 | --- | --- | --- | --- | --- | --- |

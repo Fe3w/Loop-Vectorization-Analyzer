@@ -1,4 +1,4 @@
-// Overlap driver for looplens-repair (S24). Each kernel accumulates into one
+// Overlap driver for looplens-repair. Each kernel accumulates into one
 // element of an array while reading ranges of the SAME array, so the repair
 // versions it. main() places the accumulator before, at the start of, inside, at
 // the end of, just past and far from the ranges read: calls where it lies inside
