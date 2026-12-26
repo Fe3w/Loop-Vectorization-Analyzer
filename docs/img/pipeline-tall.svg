@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 1725" width="420" height="1725" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title id="t">How the analyzer works: it asks LLVM why a loop stays scalar</title>
+<desc id="d">Clang 20 turns a C or C++ file into LLVM IR. The LoopLens plugin applies 13 rules to every innermost loop and writes a reason, the evidence and a fix. LLVM’s loop vectorizer then decides. A Python script compares both reasons per loop. An optional repair pass rewrites one kind of blocked loop before the analysis.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#111827"/></marker></defs>
+<rect width="420" height="1725" fill="#ffffff"/>
+<text x="24" y="40" font-size="21" font-weight="700" fill="#111827">How the analyzer works: it asks</text>
+<text x="24" y="66" font-size="21" font-weight="700" fill="#111827">LLVM why a loop stays scalar</text>
+<text x="24" y="91" font-size="17" fill="#4b5563">The plugin, called LoopLens, runs inside clang</text>
+<text x="24" y="113" font-size="17" fill="#4b5563">-O3, right before LLVM’s own loop vectorizer</text>
+<polyline points="80,228 80,266" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,360 80,398" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,492 80,530" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,626 80,664" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="115,758 115,812" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="305,758 305,812" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<path d="M28.0 136H392.0Q400.0 136 400.0 144V220Q400.0 228 392.0 228H28.0Q20.0 228 20.0 220V144Q20.0 136 28.0 136Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="34" y="166.76" font-size="20" font-weight="700" fill="#111827">C or C++ file</text>
+<text x="34" y="188.54" font-size="16.5" fill="#4b5563">source code</text>
+<text x="34" y="209.54" font-size="17" fill="#111827">Holds the loops to explain</text>
+<circle cx="378.0" cy="138" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="378" y="143.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<path d="M28.0 268H392.0Q400.0 268 400.0 276V352Q400.0 360 392.0 360H28.0Q20.0 360 20.0 352V276Q20.0 268 28.0 268Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="34" y="298.76" font-size="20" font-weight="700" fill="#111827">Clang 20</text>
+<text x="34" y="320.54" font-size="16.5" fill="#4b5563">LLVM IR, -O3</text>
+<text x="34" y="341.54" font-size="17" fill="#111827">Parses and optimizes the code</text>
+<circle cx="378.0" cy="270" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="378" y="275.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<path d="M28.0 400H392.0Q400.0 400 400.0 408V484Q400.0 492 392.0 492H28.0Q20.0 492 20.0 484V408Q20.0 400 28.0 400Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="34" y="430.76" font-size="20" font-weight="700" fill="#111827">Repair pass</text>
+<text x="34" y="452.54" font-size="16.5" fill="#4b5563">C++ · only when asked</text>
+<text x="34" y="473.54" font-size="17" fill="#111827">3. Rewrites one kind of blocked loop</text>
+<circle cx="378.0" cy="402" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="378" y="407.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<path d="M28.0 532H392.0Q400.0 532 400.0 540V618Q400.0 626 392.0 626H28.0Q20.0 626 20.0 618V540Q20.0 532 28.0 532Z" fill="#eaf2fc" stroke="#1d5fb8" stroke-width="3"/>
+<text x="34" y="564.24" font-size="22" font-weight="700" fill="#111827">LoopLens plugin</text>
+<text x="34" y="586.54" font-size="16.5" fill="#4b5563">C++ · 13 rules</text>
+<text x="34" y="607.54" font-size="17" fill="#111827">Gives each loop a reason, evidence and a fix</text>
+<circle cx="378.0" cy="534" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="378" y="539.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<path d="M28.0 666H392.0Q400.0 666 400.0 674V750Q400.0 758 392.0 758H28.0Q20.0 758 20.0 750V674Q20.0 666 28.0 666Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="34" y="696.76" font-size="20" font-weight="700" fill="#111827">LoopVectorize</text>
+<text x="34" y="718.54" font-size="16.5" fill="#4b5563">LLVM 20.1.2</text>
+<text x="34" y="739.54" font-size="17" fill="#111827">Vectorizes the loop or gives up</text>
+<path d="M28.0 814H392.0Q400.0 814 400.0 822V921Q400.0 929 392.0 929H28.0Q20.0 929 20.0 921V822Q20.0 814 28.0 814Z" fill="#eaf2fc" stroke="#1d5fb8" stroke-width="3"/>
+<text x="34" y="846.24" font-size="22" font-weight="700" fill="#111827">Agreement script</text>
+<text x="34" y="868.54" font-size="16.5" fill="#4b5563">Python · loops paired by source line</text>
+<text x="34" y="889.54" font-size="17" fill="#111827">Same verdict in 168 of 180 TSVC loops on</text>
+<text x="34" y="910.54" font-size="17" fill="#111827">x86-64</text>
+<text x="93" y="253.5" font-size="17" font-weight="700" fill="#111827">1. file</text>
+<text x="93" y="385.5" font-size="17" font-weight="700" fill="#111827">2. IR</text>
+<text x="93" y="651.5" font-size="17" font-weight="700" fill="#111827">4. same code</text>
+<text x="128" y="782" font-size="17" font-weight="700" fill="#111827">5. diagnosis</text>
+<text x="128" y="802" font-size="16" fill="#4b5563">LLVM remarks, JSON</text>
+<text x="318" y="782" font-size="17" font-weight="700" fill="#111827">6. verdict</text>
+<text x="318" y="802" font-size="16" fill="#4b5563">remarks</text>
+<rect x="24" y="951" width="26" height="18" rx="3" fill="#eaf2fc" stroke="#1d5fb8" stroke-width="3"/>
+<text x="58" y="965" font-size="16.5" fill="#4b5563">Coloured border: core component</text>
+<rect x="24" y="980" width="26" height="16" rx="3" fill="#fff" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="58" y="993" font-size="16.5" fill="#4b5563">Dashed: made by others</text>
+<circle cx="37" cy="1016" r="11" fill="#111827"/><text x="37" y="1021" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="58" y="1021" font-size="16.5" fill="#4b5563">Scaling bottleneck, explained below</text>
+<path d="M24 1044H50" stroke="#111827" stroke-width="3"/>
+<text x="58" y="1049" font-size="16.5" fill="#4b5563">Thick line: main path</text>
+<circle cx="37" cy="1078" r="11" fill="#111827"/><text x="37" y="1083" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="58" y="1083" font-size="17" fill="#111827">LLVM version: the rules and the plugin are</text>
+<text x="58" y="1105" font-size="17" fill="#111827">tied to LLVM 20. Would build one plugin per</text>
+<text x="58" y="1127" font-size="17" fill="#111827">release and score it against LLVM’s own</text>
+<text x="58" y="1149" font-size="17" fill="#111827">messages before an update.</text>
+<circle cx="37" cy="1174" r="11" fill="#111827"/><text x="37" y="1179" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="58" y="1179" font-size="17" fill="#111827">Number of messages: one report for every</text>
+<text x="58" y="1201" font-size="17" fill="#111827">innermost loop. Would rank loops by profile</text>
+<text x="58" y="1223" font-size="17" fill="#111827">data and show only hot loops that a change</text>
+<text x="58" y="1245" font-size="17" fill="#111827">made worse.</text>
+<circle cx="37" cy="1270" r="11" fill="#111827"/><text x="37" y="1275" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="58" y="1275" font-size="17" fill="#111827">Build time: the extra time is not measured</text>
+<text x="58" y="1297" font-size="17" fill="#111827">yet, and unchanged files should not be</text>
+<text x="58" y="1319" font-size="17" fill="#111827">analysed twice. Would run in a separate CI</text>
+<text x="58" y="1341" font-size="17" fill="#111827">job and keep reports in the build cache.</text>
+<circle cx="37" cy="1366" r="11" fill="#111827"/><text x="37" y="1371" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="58" y="1371" font-size="17" fill="#111827">Repair (measured): large gains need</text>
+<text x="58" y="1393" font-size="17" fill="#111827">-ffast-math. Two of the four repaired kernels,</text>
+<text x="58" y="1415" font-size="17" fill="#111827">nussinov and trmm, do not get faster.</text>
+<text x="24" y="1445" font-size="16.5" fill="#4b5563">Without the repair option the code goes straight to</text>
+<text x="24" y="1467" font-size="16.5" fill="#4b5563">LoopLens. Repaired programs are compared byte</text>
+<text x="24" y="1489" font-size="16.5" fill="#4b5563">for byte under strict floating point.</text>
+<text x="24" y="1519" font-size="16.5" fill="#4b5563">No cost model: LoopLens checks whether a loop</text>
+<text x="24" y="1541" font-size="16.5" fill="#4b5563">may be vectorized, not whether it pays. That</text>
+<text x="24" y="1563" font-size="16.5" fill="#4b5563">explains 77 of the 78 differences from LLVM on</text>
+<text x="24" y="1585" font-size="16.5" fill="#4b5563">three targets. LoopLens asks LLVM’s own</text>
+<text x="24" y="1607" font-size="16.5" fill="#4b5563">analyses: ScalarEvolution, LoopAccessAnalysis,</text>
+<text x="24" y="1629" font-size="16.5" fill="#4b5563">DependenceAnalysis, induction and recurrence</text>
+<text x="24" y="1651" font-size="16.5" fill="#4b5563">descriptors, TargetTransformInfo.</text>
+<text x="24" y="1681" font-size="16.5" fill="#4b5563">Scaling exercise: design review for large</text>
+<text x="24" y="1703" font-size="16.5" fill="#4b5563">repositories. Nothing marked “would” is built.</text>
+</svg>

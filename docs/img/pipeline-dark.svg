@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 978" width="1240" height="978" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title id="t">How the analyzer works: it asks LLVM why a loop stays scalar</title>
+<desc id="d">Clang 20 turns a C or C++ file into LLVM IR. The LoopLens plugin applies 13 rules to every innermost loop and writes a reason, the evidence and a fix. LLVM’s loop vectorizer then decides. A Python script compares both reasons per loop. An optional repair pass rewrites one kind of blocked loop before the analysis.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#b6bcc6"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#f3f4f6"/></marker></defs>
+<rect width="1240" height="978" fill="#121315"/>
+<text x="24" y="40" font-size="24" font-weight="700" fill="#f3f4f6">How the analyzer works: it asks LLVM why a loop stays scalar</text>
+<text x="24" y="65" font-size="17" fill="#b6bcc6">The plugin, called LoopLens, runs inside clang -O3, right before LLVM’s own loop vectorizer</text>
+<polyline points="262,163 342,163" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="580,150 660,150" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="898,163 978,163" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="143,340 143,226" fill="none" stroke="#b6bcc6" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="480,226 480,334" fill="none" stroke="#b6bcc6" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="580,388 620,388 620,205 660,205" fill="none" stroke="#b6bcc6" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="800,236 800,337" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="1097,226 1097,337" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="779,440 779,534" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="1097,440 1097,534" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="461,442 461,540" fill="none" stroke="#b6bcc6" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M32 100H254Q262 100 262 108V218Q262 226 254 226H32Q24 226 24 218V108Q24 100 32 100Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="38" y="147.76" font-size="20" font-weight="700" fill="#f3f4f6">C or C++ file</text>
+<text x="38" y="169.54" font-size="16.5" fill="#b6bcc6">source code</text>
+<text x="38" y="190.54" font-size="17" fill="#f3f4f6">Holds the loops to explain</text>
+<circle cx="240" cy="102" r="13" fill="#f3f4f6" stroke="#121315" stroke-width="2"/><text x="240" y="107.5" font-size="16" font-weight="700" fill="#121315" text-anchor="middle">3</text>
+<path d="M350 100H572Q580 100 580 108V218Q580 226 572 226H350Q342 226 342 218V108Q342 100 350 100Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="356" y="137.26" font-size="20" font-weight="700" fill="#f3f4f6">Clang 20</text>
+<text x="356" y="159.04" font-size="16.5" fill="#b6bcc6">LLVM IR, -O3</text>
+<text x="356" y="180.04" font-size="17" fill="#f3f4f6">Parses and optimizes the</text>
+<text x="356" y="201.04" font-size="17" fill="#f3f4f6">code</text>
+<circle cx="558" cy="102" r="13" fill="#f3f4f6" stroke="#121315" stroke-width="2"/><text x="558" y="107.5" font-size="16" font-weight="700" fill="#121315" text-anchor="middle">1</text>
+<path d="M668 90H890Q898 90 898 98V228Q898 236 890 236H668Q660 236 660 228V98Q660 90 668 90Z" fill="#16263c" stroke="#7db2f5" stroke-width="3"/>
+<text x="674" y="137.74" font-size="22" font-weight="700" fill="#f3f4f6">LoopLens plugin</text>
+<text x="674" y="160.04" font-size="16.5" fill="#b6bcc6">C++ · 13 rules</text>
+<text x="674" y="181.04" font-size="17" fill="#f3f4f6">Gives each loop a reason,</text>
+<text x="674" y="202.04" font-size="17" fill="#f3f4f6">evidence and a fix</text>
+<circle cx="876" cy="92" r="13" fill="#f3f4f6" stroke="#121315" stroke-width="2"/><text x="876" y="97.5" font-size="16" font-weight="700" fill="#121315" text-anchor="middle">2</text>
+<path d="M986 100H1208Q1216 100 1216 108V218Q1216 226 1208 226H986Q978 226 978 218V108Q978 100 986 100Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="992" y="137.26" font-size="20" font-weight="700" fill="#f3f4f6">LoopVectorize</text>
+<text x="992" y="159.04" font-size="16.5" fill="#b6bcc6">LLVM 20.1.2</text>
+<text x="992" y="180.04" font-size="17" fill="#f3f4f6">Vectorizes the loop or gives</text>
+<text x="992" y="201.04" font-size="17" fill="#f3f4f6">up</text>
+<path d="M32 340H254Q262 340 262 348V428Q262 436 254 436H32Q24 436 24 428V348Q24 340 32 340Z" fill="#121315" stroke="#8b93a1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="38" y="383.02" font-size="19" font-weight="700" fill="#f3f4f6">Loop suites</text>
+<text x="38" y="404.54" font-size="16.5" fill="#b6bcc6">PolyBench/C, TSVC_2</text>
+<path d="M350 334H572Q580 334 580 342V434Q580 442 572 442H350Q342 442 342 434V342Q342 334 350 334Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="356" y="362.26" font-size="20" font-weight="700" fill="#f3f4f6">Repair pass</text>
+<text x="356" y="384.04" font-size="16.5" fill="#b6bcc6">C++ · only when asked</text>
+<text x="356" y="405.04" font-size="17" fill="#f3f4f6">Rewrites one kind of</text>
+<text x="356" y="426.04" font-size="17" fill="#f3f4f6">blocked loop</text>
+<circle cx="558" cy="336" r="13" fill="#f3f4f6" stroke="#121315" stroke-width="2"/><text x="558" y="341.5" font-size="16" font-weight="700" fill="#121315" text-anchor="middle">4</text>
+<path d="M660 349Q779.0 331 898 349V431Q779.0 443 660 431Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="674" y="376.76" font-size="20" font-weight="700" fill="#f3f4f6">Diagnosis</text>
+<text x="674" y="398.54" font-size="16.5" fill="#b6bcc6">LLVM remarks, JSON</text>
+<text x="674" y="419.54" font-size="17" fill="#f3f4f6">Category, evidence, fix</text>
+<path d="M978 349Q1097.0 331 1216 349V431Q1097.0 443 978 431Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="992" y="376.76" font-size="20" font-weight="700" fill="#f3f4f6">LLVM’s verdict</text>
+<text x="992" y="398.54" font-size="16.5" fill="#b6bcc6">compiler remarks</text>
+<text x="992" y="419.54" font-size="17" fill="#f3f4f6">Vectorized, or why not</text>
+<path d="M368 540H554L580 588.0L554 636H368L342 588.0Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="372" y="572.76" font-size="20" font-weight="700" fill="#f3f4f6">Same output?</text>
+<text x="372" y="594.54" font-size="16.5" fill="#b6bcc6">PolyBench, strict FP</text>
+<text x="372" y="615.54" font-size="17" fill="#f3f4f6">Byte for byte</text>
+<path d="M668 534H1208Q1216 534 1216 542V634Q1216 642 1208 642H668Q660 642 660 634V542Q660 534 668 534Z" fill="#16263c" stroke="#7db2f5" stroke-width="3"/>
+<text x="674" y="573.24" font-size="22" font-weight="700" fill="#f3f4f6">Agreement script</text>
+<text x="674" y="595.54" font-size="16.5" fill="#b6bcc6">Python · loops paired by source line</text>
+<text x="674" y="616.54" font-size="17" fill="#f3f4f6">Same verdict in 168 of 180 TSVC loops on x86-64</text>
+<text x="302" y="152" font-size="17" font-weight="700" fill="#f3f4f6" text-anchor="middle">1. file</text>
+<text x="620" y="139" font-size="17" font-weight="700" fill="#f3f4f6" text-anchor="middle">2. IR</text>
+<text x="938" y="133" font-size="17" font-weight="700" fill="#f3f4f6" text-anchor="middle">4. same</text>
+<text x="938" y="153" font-size="17" font-weight="700" fill="#f3f4f6" text-anchor="middle">code</text>
+<text x="156" y="290" font-size="17" font-weight="700" fill="#f3f4f6">180 + 163 loops</text>
+<text x="493" y="285" font-size="17" font-weight="700" fill="#f3f4f6">3a. repair</text>
+<text x="632" y="290" font-size="17" font-weight="700" fill="#f3f4f6">3b. new loop</text>
+<text x="813" y="290" font-size="17" font-weight="700" fill="#f3f4f6">5. reason</text>
+<text x="1110" y="290" font-size="17" font-weight="700" fill="#f3f4f6">6. remark</text>
+<text x="792" y="492" font-size="17" font-weight="700" fill="#f3f4f6">7. compare</text>
+<text x="1110" y="492" font-size="17" font-weight="700" fill="#f3f4f6">7. compare</text>
+<text x="474" y="496" font-size="17" font-weight="700" fill="#f3f4f6">test</text>
+<rect x="24" y="664" width="26" height="18" rx="3" fill="#16263c" stroke="#7db2f5" stroke-width="3"/>
+<text x="58" y="678" font-size="16.5" fill="#b6bcc6">Coloured border: core component</text>
+<path d="M330.73429687500004 668Q343.73429687500004 660 356.73429687500004 668V679Q343.73429687500004 685 330.73429687500004 679Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="364.734" y="678" font-size="16.5" fill="#b6bcc6">Store</text>
+<path d="M437.17316406250006 664H449.17316406250006L456.17316406250006 673L449.17316406250006 682H437.17316406250006L430.17316406250006 673Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="464.173" y="678" font-size="16.5" fill="#b6bcc6">Check</text>
+<rect x="536.9429296875" y="665" width="26" height="16" rx="3" fill="#121315" stroke="#8b93a1" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="570.943" y="678" font-size="16.5" fill="#b6bcc6">Dashed: made by others</text>
+<circle cx="789.7142968750001" cy="673" r="11" fill="#f3f4f6"/><text x="789.714" y="678" font-size="14" font-weight="700" fill="#121315" text-anchor="middle">1</text>
+<text x="810.714" y="678" font-size="16.5" fill="#b6bcc6">Scaling bottleneck, explained below</text>
+<path d="M24 701H50" stroke="#f3f4f6" stroke-width="3"/>
+<text x="58" y="706" font-size="16.5" fill="#b6bcc6">Thick line: main path</text>
+<circle cx="37" cy="735" r="11" fill="#f3f4f6"/><text x="37" y="740" font-size="14" font-weight="700" fill="#121315" text-anchor="middle">1</text>
+<text x="58" y="740" font-size="17" fill="#f3f4f6">LLVM version: the rules and the plugin are tied to LLVM 20. Would build one plugin per release and score it against LLVM’s own messages before an</text>
+<text x="58" y="762" font-size="17" fill="#f3f4f6">update.</text>
+<circle cx="37" cy="787" r="11" fill="#f3f4f6"/><text x="37" y="792" font-size="14" font-weight="700" fill="#121315" text-anchor="middle">2</text>
+<text x="58" y="792" font-size="17" fill="#f3f4f6">Number of messages: one report for every innermost loop. Would rank loops by profile data and show only hot loops that a change made worse.</text>
+<circle cx="37" cy="817" r="11" fill="#f3f4f6"/><text x="37" y="822" font-size="14" font-weight="700" fill="#121315" text-anchor="middle">3</text>
+<text x="58" y="822" font-size="17" fill="#f3f4f6">Build time: the extra time is not measured yet, and unchanged files should not be analysed twice. Would run in a separate CI job and keep reports in the</text>
+<text x="58" y="844" font-size="17" fill="#f3f4f6">build cache.</text>
+<circle cx="37" cy="869" r="11" fill="#f3f4f6"/><text x="37" y="874" font-size="14" font-weight="700" fill="#121315" text-anchor="middle">4</text>
+<text x="58" y="874" font-size="17" fill="#f3f4f6">Repair (measured): large gains need -ffast-math. Two of the four repaired kernels, nussinov and trmm, do not get faster.</text>
+<text x="24" y="904" font-size="16.5" fill="#b6bcc6">No cost model: LoopLens checks whether a loop may be vectorized, not whether it pays. That explains 77 of the 78 differences from LLVM on three targets.</text>
+<text x="24" y="926" font-size="16.5" fill="#b6bcc6">LoopLens asks LLVM’s own analyses: ScalarEvolution, LoopAccessAnalysis, DependenceAnalysis, induction and recurrence descriptors, TargetTransformInfo.</text>
+<text x="24" y="956" font-size="16.5" fill="#b6bcc6">Scaling exercise: design review for large repositories. Nothing marked “would” is built.</text>
+</svg>

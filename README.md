@@ -8,18 +8,24 @@ opt-in pass repairs one class of blocked loops.
 
 ## How it works
 
-![How it works](docs/img/pipeline.svg)
+<a href="docs/img/pipeline.svg"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="docs/img/pipeline-tall-dark.svg"><source media="(max-width: 700px)" srcset="docs/img/pipeline-tall.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline-dark.svg"><img src="docs/img/pipeline.svg" width="100%" alt="Clang 20 turns a C or C++ file into LLVM IR. The LoopLens plugin applies 13 rules to every innermost loop and writes a reason, the evidence and a fix. LLVM’s loop vectorizer then decides. A Python script compares both reasons per loop. An optional repair pass rewrites one kind of blocked loop before the analysis."></picture></a>
 
 - Runs inside `clang -O3`, just before LLVM's vectorizer.
 - Reports, for every innermost loop, a category, the evidence and a source-level fix, using LLVM's own
   analyses.
 - The repair pass rewrites one blocked loop pattern so that LLVM can vectorize it.
 
+## A loop before and after
+
+<p align="center"><a href="https://abhishek--singh.pages.dev/demo/loop-analyzer/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/loop-dark.webp"><img src="docs/img/loop.webp" width="100%" alt="A floating-point sum before and after the change: one value per step in 16 steps, then four values per step in 4 steps"></picture></a></p>
+<p align="center"><sub>Steps, not a speed measurement. <a href="https://abhishek--singh.pages.dev/demo/loop-analyzer/">Detailed interactive page with Loop 1 to Loop 5</a> ·
+<a href="https://abhishek--singh.pages.dev/projects/llvm-loop-analyzer/">Project page</a></sub></p>
+
 ## Key results
 
 ![Key results](results/plots/headline.svg)
 
-- **Agreement:** gives the same reason as LLVM for **168 of 180** TSVC loops on x86-64. TSVC is mostly
+- **Agreement:** reaches the same verdict as LLVM for **168 of 180** TSVC loops on x86-64. TSVC is mostly
   held out: the rules were tuned on PolyBench, where all 163 loops agree, and one rule was later derived
   from TSVC. The first, untuned TSVC run agreed on 148 of 155 matched loops.
 - **Fixes:** on 14 hand-written examples covering all 13 rules, the suggested fix makes LLVM vectorize
@@ -164,3 +170,7 @@ on newer LLVM releases.
 - [Reference](docs/reference.md): options, remarks, JSON report, rule table.
 - [Technical write-up](docs/writeup.md): method, full results, discussion and next steps.
 - [Design decisions](DECISIONS.md) and [changelog](CHANGELOG.md).
+
+## License
+
+[Apache License 2.0](LICENSE). Copyright 2026 Abhishek Singh. PolyBench/C and TSVC_2 are separate projects with their own licenses and are not included here.
